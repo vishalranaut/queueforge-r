@@ -1,0 +1,12 @@
+Package: queueforge
+Type: Package
+Title: Replayable Priority Queues with Preemptive Service
+Version: 0.1.0
+Authors@R: person("Vishal", "Ranaut", role = c("aut", "cre"),
+    email = "49563231+vishalranaut@users.noreply.github.com")
+Description: Simulate a pool of workers sharing a priority queue with cancellation and resumable service.
+    A job retains its residual service when preempted. Lower numeric priorities win, followed by arrival time and original row number.
+License: Apache License (== 2.0)
+Encoding: UTF-8
+Depends: R (>= 4.2.0)
+Imports: stats
