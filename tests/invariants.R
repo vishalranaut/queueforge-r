@@ -18,3 +18,9 @@ for (i in seq_along(t)) {
   stopifnot(abs(out$outcomes$finish[i] - end) < 1e-10)
 }
 stopifnot(inherits(try(run_queue(j, 0), silent = TRUE), "try-error"))
+
+same_time <- data.frame(arrival = c(0, 0, 2), service = c(2, 1, 1),
+                        priority = c(1, 2, 1), cancel = c(2, 2, Inf))
+result <- run_queue(same_time)$outcomes
+stopifnot(all(result$state == c("done", "cancelled", "done")),
+          all(result$served == c(2, 0, 1)), all(result$finish == c(2, 2, 3)))
